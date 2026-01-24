@@ -1,19 +1,18 @@
-import express from 'express';
+import express from "express";
+import { signup, login, logout, updateProfile } from "../controllers/auth.controller.js";
+import { protectRoute } from "../middleware/auth.middleware.js";
+import { arcjetProtection } from "../middleware/arcjet.middleware.js";
 
 const router = express.Router();
 
-router.post('/login', (req, res) => {
-  // Handle user login
-  res.send('Login route');
-});
+router.use(arcjetProtection);
 
-router.post('/signup', (req, res) => {
-  // Handle user registration
-  res.send('Signup route');
-}); 
-router.post('/logout', (req, res) => {
-  // Handle user registration
-  res.send('Logout route');
-}); 
+router.post("/signup", signup);
+router.post("/login", login);
+router.post("/logout", logout);
+
+router.put("/update-profile", protectRoute, updateProfile);
+
+router.get("/check", protectRoute, (req, res) => res.status(200).json(req.user));
 
 export default router;
